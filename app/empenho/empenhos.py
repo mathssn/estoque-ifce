@@ -24,7 +24,6 @@ def empenhos_lista():
     fornecedor_id = session.pop('fornecedor_id', 1)
     ano = session.pop('ano', "0")
 
-    print(page, fornecedor_id, ano)
 
     try:
         with get_session() as session_db:

@@ -149,7 +149,7 @@ def ata_info(ata_id):
             if not ata:
                 return redirect(url_for('atas.listar_atas'))
             
-            itens = session_db.query(ItemAta).filter_by(ata_id=ata_id).order_by(ItemAta.produto_id).all()
+            itens = session_db.query(ItemAta).filter_by(ata_id=ata_id).order_by(ItemAta.codigo).all()
             for item in itens:
                 item.quantidade_empenhada = 0
                 item.saldo = 0

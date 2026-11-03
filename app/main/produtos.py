@@ -15,7 +15,7 @@ produtos_bp = Blueprint('produtos', __name__, template_folder='templates')
 def produtos_lista():
     try:
         with get_session() as session_db:
-            produtos_list = session_db.query(Produto).all()
+            produtos_list = session_db.query(Produto).order_by(Produto.nome).all()
     except:
         flash('Erro ao recuperar produtos!', 'danger')
         return redirect('/')
