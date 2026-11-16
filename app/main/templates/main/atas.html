@@ -1,18 +1,146 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Financeiro{% endblock %}
 
 {% block content %}
 
-<div class="container py-4">  
-  <div class="d-grid gap-3">
-      <a href="{{ url_for('atas.listar_atas') }}" class="btn btn-outline-success btn-lg">Atas</a>
-      <a href="{{ url_for('notas_fiscais.notas_lista') }}" class="btn btn-outline-success btn-lg">Notas fiscais</a>
-      <a href="{{ url_for('fornecedores.fornecedores_lista') }}" class="btn btn-outline-success btn-lg">Fornecedores</a>
-      <a href="{{ url_for('empenhos.empenhos_lista') }}" class="btn btn-outline-success btn-lg">Empenhos</a>
-      <a href="{{ url_for('empenhos.extrato_empenhos') }}" class="btn btn-outline-success btn-lg">Extrato de Empenhos</a>
-  </div>
-</div>
+<div class="container py-5">
 
+    <div class="row g-4">
+
+        <!-- Atas -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('atas.listar_atas') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Atas
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Cadastre, consulte e gerencie as atas
+                            relacionadas à gestão do refeitório.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Notas fiscais -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('notas_fiscais.notas_lista') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Notas fiscais
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Registre, consulte e organize as notas fiscais
+                            dos produtos e serviços adquiridos.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Fornecedores -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('fornecedores.fornecedores_lista') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Fornecedores
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Cadastre e gerencie os fornecedores,
+                            consultando seus dados e informações.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Empenhos -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('empenhos.empenhos_lista') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-file-earmark-check"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Empenhos
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Cadastre, consulte e acompanhe os empenhos
+                            e seus respectivos valores.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Extrato de Empenhos -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('empenhos.extrato_empenhos') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-clipboard-data"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Extrato de Empenhos
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulte o extrato dos empenhos e acompanhe
+                            seus registros e movimentações financeiras.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

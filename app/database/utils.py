@@ -84,7 +84,7 @@ def check_login(email: str, senha: str, session_db: Session):
     if usuario == None:
         return 1, None
     elif not check_password_hash(usuario.senha, senha):
-        return 2, None
+        return 2, usuario
     return 0, usuario
 
 def get_last_movement(produto_id, session_db: Session):

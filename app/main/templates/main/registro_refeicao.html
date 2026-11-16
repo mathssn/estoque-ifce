@@ -1,15 +1,68 @@
+
 {% extends 'base.html' %}
 
-{% block title %}Registro de refeição{% endblock %}
+{% block title %}Registro de refeições{% endblock %}
 
 {% block content %}
 
-<div class="container py-4">
-  <div class="d-grid gap-3">
-    <a href="{{ url_for('registro_refeicao.registro_refeicao') }}"class="btn btn-outline-success btn-lg">Registro diário</a>
-    <a href="{{ url_for('registro_refeicao.registro_refeicao_periodo') }}" class="btn btn-outline-success btn-lg">Registro por período</a>
-  </div>
-</div>
+<div class="container py-5">
 
+    <div class="row g-4">
+
+        <!-- Registro diário -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('registro_refeicao.registro_refeicao') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Registro diário
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Registre e acompanhe diariamente a quantidade
+                            de refeições servidas no refeitório.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Registro por período -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('registro_refeicao.registro_refeicao_periodo') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-calendar-range"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Registro por período
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulte e acompanhe os registros de refeições
+                            realizados em um intervalo de datas.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

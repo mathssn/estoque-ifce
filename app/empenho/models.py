@@ -42,6 +42,7 @@ class Empenho(Base):
     ata_id = Column(Integer, ForeignKey("ata.id"), nullable=False)
     fornecedor_id = Column(Integer, ForeignKey("fornecedor.id"), nullable=False)
     ano = Column(String(4), nullable=False)
+    numero_processo = Column(String(50), nullable=True)
     status = Column(Enum(StatusEnum), nullable=False, default=StatusEnum.ativo)
     observacao = Column(String(500))
 

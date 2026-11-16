@@ -1,21 +1,123 @@
+
 {% extends 'base.html' %}
 
-{% block title %}Refeitorio - IFCE Campus Crato{% endblock %}
+{% block title %}Refeitório - IFCE Campus Crato{% endblock %}
 
 {% block content %}
 
-<div class="container py-4">
-  <div class="d-grid gap-3">
-    <a href="{{ url_for('main.estoque_menu') }}" class="btn btn-outline-success btn-lg">Estoque</a>
-    {% if ['admin', 'nutricionista', 'financeiro', 'diretoria'] | check_intersection(session.get('roles')) %}
-    <a href="{{ url_for('main.atas_menu') }}" class="btn btn-outline-success btn-lg">Financeiro</a>
-    {% endif %}
-    <a href="{{ url_for('main.registro_refeicao_menu') }}"class="btn btn-outline-success btn-lg">Registro de refeições</a>
-    {% if 'admin' in session.get('roles', []) %}
-      <a href="{{ url_for('usuarios.usuarios_lista') }}" class="btn btn-outline-success btn-lg">Usuários</a>
-    {% endif %}
-  </div>
-</div>
+<div class="container py-5">
 
+    <div class="row g-4">
+
+        <!-- Estoque -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('main.estoque_menu') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Estoque
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Gerencie os produtos, acompanhe as quantidades
+                            disponíveis e controle as movimentações do estoque.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Financeiro -->
+        {% if ['admin', 'nutricionista', 'financeiro', 'diretoria'] | check_intersection(session.get('roles')) %}
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('main.atas_menu') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Financeiro
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulte e gerencie documentos, atas e
+                            informações relacionadas à gestão financeira.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Registro de refeições -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('main.registro_refeicao_menu') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-clipboard-check"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Registro de refeições
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Registre e acompanhe as refeições servidas
+                            no refeitório.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Usuários -->
+        {% if 'admin' in session.get('roles', []) %}
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('usuarios.usuarios_lista') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Usuários
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Gerencie os usuários do sistema, consulte
+                            cadastros e administre permissões de acesso.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
 
 {% endblock %}

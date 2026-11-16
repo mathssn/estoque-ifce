@@ -4,24 +4,36 @@
 
 {% block content %}
 
-<div>
-{% if origem == 'empenho' %}
-    <a href="{{ url_for('empenhos.empenho_info', empenho_id=nota_fiscal.empenho_id) }}" class="btn btn-secondary m-3">
-{% else %}
-    <a href="{{ url_for('notas_fiscais.notas_lista') }}" class="btn btn-secondary m-3">
-{% endif %}
-        <i class="bi bi-arrow-left"></i>
-    </a>
-</div>
-
 <div class="container py-4">
+
   <div class="page-title mb-4">
-    <h2 class="fw-bold border-bottom pb-2">
-      Nota fiscal N° {{ nota_fiscal.numero }}
-    </h2>
-    <p style="color: rgb(130, 130, 130);">Aba voltada ao gerenciamento das informações de uma nota fiscal, permitindo informar as quantidades dos itens presentes</p>
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+
+      {% if origem == 'empenho' %}
+          <a href="{{ url_for('empenhos.empenho_info', empenho_id=nota_fiscal.empenho_id) }}" class="btn btn-outline-secondary btn-voltar" title="Voltar">
+      {% else %}
+          <a href="{{ url_for('notas_fiscais.notas_lista') }}" class="btn btn-outline-secondary btn-voltar" title="Voltar">
+      {% endif %}
+        <i class="bi bi-arrow-left"></i>
+      </a>
+
+      <h2 class="fw-bold border-bottom pb-2 mb-0 flex-grow-1">
+        Nota fiscal N° {{ nota_fiscal.numero }}
+      </h2>
+
+    </div>
+
+    <p style="color: rgb(130, 130, 130);">
+      Aba voltada ao gerenciamento das informações de uma nota fiscal, permitindo informar as quantidades dos itens presentes
+    </p>
+
   </div>
 
+</div>
+
+
+<div class="container py-4">
 
 <div class="card shadow" style="border: 0px; padding: 30px; border-radius: 15px;">
   <div class="card-body">

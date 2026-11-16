@@ -4,19 +4,33 @@
 
 {% block content %}
 
-<div>
-  <a href="{{ url_for('atas.listar_atas') }}" class="btn btn-secondary m-3">
-    <i class="bi bi-arrow-left"></i>
-  </a>
+<div class="container py-4">
+
+  <div class="page-title mb-4">
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+
+      <a href="{{ url_for('atas.listar_atas') }}"
+         class="btn btn-outline-secondary btn-voltar"
+         title="Voltar">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+
+      <h2 class="fw-bold border-bottom pb-2 mb-0 flex-grow-1">
+        Ata {{ ata.numero }}/{{ ata.ano }}
+      </h2>
+
+    </div>
+
+    <p style="color: rgb(130, 130, 130);">
+      Aba voltada a gerenciar informações de uma ata
+    </p>
+
+  </div>
+
 </div>
 
 <div class="container py-4">
-  <div class="page-title mb-4">
-    <h2 class="fw-bold border-bottom pb-2">
-      Ata {{ ata.numero }}/{{ ata.ano }}
-    </h2>
-    <p style="color: rgb(130, 130, 130);">Aba voltada a gerenciar informações de uma ata</p>
-  </div>
 
 
 <div class="card shadow" style="border: 0px; padding: 30px; border-radius: 15px;">
@@ -141,6 +155,7 @@
         <thead>
             <tr>
                 <th scope="col">Empenho</th>
+                <th scope="col">Processo SEI</th>
                 <th scope="col">Valor</th>
                 <th scope="col">Saldo</th>
                 <th scope="col">Observação</th>
@@ -154,13 +169,14 @@
             {% for empenho in empenhos %}
                 <tr>
                     <td><a href="{{ url_for('empenhos.empenho_info', empenho_id=empenho.id) }}" style="text-decoration: none;">{{ empenho.numero | format_empenho(empenho.ano) }}</a></td>
+                    <td>{{ empenho.numero_processo }}</td>
                     <td>{{ empenho.valor | format_money }}</td>
                     <td>{{ empenho.saldo | format_money }}</td>
                     <td>{{ empenho.observacao }}</td>
                     <td>{{ empenho.status.value | capitalize }}</td>
                     <td>
                       {% if ata.status.value == 'ativo' and ['admin', 'nutricionista', 'financeiro'] | check_intersection(session.get('roles')) and ata.validade > today %}
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editEmpenhoModal" onclick="fillEditEmpenhoForm('{{empenho.id}}', '{{empenho.numero}}', '{{empenho.ano}}', '{{empenho.status.value}}', '{{empenho.observacao}}')"><i class="bi bi-pencil-square"></i></button>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editEmpenhoModal" onclick="fillEditEmpenhoForm('{{empenho.id}}', '{{empenho.numero}}', '{{empenho.ano}}', '{{empenho.numero_processo}}', '{{empenho.status.value}}', '{{empenho.observacao}}')"><i class="bi bi-pencil-square"></i></button>
                       {% else %}
                         <button type="button" class="btn btn-secondary" onclick="alert('Você não tem permissão para editar este item.')"><i class="bi bi-pencil-square"></i></button>
                       {% endif %}
@@ -367,6 +383,11 @@
           </div>
 
           <div class="mb-3">
+            <label for="processo" class="form-label">Processo</label>
+            <input id="processo" name="processo" type="text" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
                 <label for="observacao" class="form-label">Observação</label>
                 <input id="observacao" name="observacao" type="text" class="form-control">
             </div>
@@ -402,6 +423,11 @@
           <div class="mb-3">
             <label for="edit_ano" class="form-label">Ano</label>
             <input id="edit_ano" name="edit_ano" type="number" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="edit_processo" class="form-label">N° do Processo</label>
+            <input id="edit_processo" name="edit_processo" type="text" class="form-control" required>
           </div>
 
           <div class="mb-3">
@@ -441,9 +467,10 @@
         document.getElementById("editItemAtaForm").action = "{{ url_for('atas.editar_item_ata', item_id=0) }}".replace('0', id);
     }
 
-    function fillEditEmpenhoForm(id, numero, ano, status, observacao) {
+    function fillEditEmpenhoForm(id, numero, ano, numero_processo, status, observacao) {
         document.getElementById("edit_numero").value = numero;
         document.getElementById("edit_ano").value = ano;
+        document.getElementById("edit_processo").value = numero_processo;
         document.getElementById("edit_status").value = status;
         document.getElementById("edit_observacao").value = observacao;
 

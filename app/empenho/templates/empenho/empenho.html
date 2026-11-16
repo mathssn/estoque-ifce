@@ -3,28 +3,35 @@
 {% block title %}{{ empenho.numero | format_empenho(empenho.ano) }}{% endblock %}
 
 {% block content %}
-{% if origem == 'empenhos' %}
-<div>
-  <a href="{{ url_for('empenhos.empenhos_lista') }}" class="btn btn-secondary m-3">
-    <i class="bi bi-arrow-left"></i>
-  </a>
-</div>
-{% else %}
-<div>
-  <a href="{{ url_for('atas.ata_info', ata_id=empenho.ata_id) }}" class="btn btn-secondary m-3">
-    <i class="bi bi-arrow-left"></i>
-  </a>
-</div>
-{% endif %}
 
 <div class="container py-4">
+
   <div class="page-title mb-4">
-    <h2 class="fw-bold border-bottom pb-2">
-      Empenho {{ empenho.numero | format_empenho(empenho.ano) }}
-    </h2>
-    <p style="color: rgb(130, 130, 130);">Aba voltada ao gerenciamento de um empenho, possibilitando informar quantidades empenhadas, saldos dos itens, além do cadastro de notas fiscais vinculadas a esse empenho</p>
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+      {% if origem == 'empenhos' %}
+      <a href="{{ url_for('empenhos.empenhos_lista') }}" class="btn btn-outline-secondary btn-voltar" title="Voltar">
+      {% else %}
+      <a href="{{ url_for('atas.ata_info', ata_id=empenho.ata_id) }}" class="btn btn-outline-secondary btn-voltar" title="Voltar">
+      {% endif %}
+        <i class="bi bi-arrow-left"></i>
+      </a>
+
+      <h2 class="fw-bold border-bottom pb-2 mb-0 flex-grow-1">
+        Empenho {{ empenho.numero | format_empenho(empenho.ano) }}
+      </h2>
+
+    </div>
+
+    <p style="color: rgb(130, 130, 130);">
+      Aba voltada ao gerenciamento de um empenho, possibilitando informar quantidades empenhadas, saldos dos itens, além do cadastro de notas fiscais vinculadas a esse empenho
+    </p>
+
   </div>
 
+</div>
+
+<div class="container py-4">
 
 <div class="card shadow" style="border: 0px; padding: 30px; border-radius: 15px;">
   <div class="card-body">
@@ -39,9 +46,13 @@
         <p class="form-control">{{ total | format_money }}</p>
       </div>
     </div>
-    <div class="row mb-3 2-100">
-      <div class="col-md-6 w-100">
-        <label class="form-label fw-semibold w-100">Valor restante</label>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Processo SEI</label>
+        <p class="form-control">{{ empenho.numero_processo }}</p>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Valor restante</label>
         <p class="form-control">{{ total_restante | format_money }}</p>
       </div>
     </div>

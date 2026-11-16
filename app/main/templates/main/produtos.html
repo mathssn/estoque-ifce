@@ -52,20 +52,31 @@
 </div>
 
 
-<div>
-  <a href="{{ url_for('main.estoque_menu') }}" class="btn btn-secondary m-3">
-    <i class="bi bi-arrow-left"></i>
-  </a>
-</div>
-
 
 <div class="container py-4">
+
   <div class="page-title mb-4">
-    <h2 class="fw-bold border-bottom pb-2">
-      Produtos
-    </h2>
-    <p style="color: rgb(130, 130, 130);">Aba dedicada a listagem de produtos cadastrados no sistema</p>
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+
+      <a href="{{ url_for('main.estoque_menu') }}"
+         class="btn btn-outline-secondary btn-voltar"
+         title="Voltar">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+
+      <h2 class="fw-bold border-bottom pb-2 mb-0 flex-grow-1">
+        Produtos
+      </h2>
+
+    </div>
+
+    <p style="color: rgb(130, 130, 130);">
+      Aba dedicada a listagem de produtos cadastrados no sistema
+    </p>
+
   </div>
+
 </div>
 
 

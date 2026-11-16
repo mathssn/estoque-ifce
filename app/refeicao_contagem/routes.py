@@ -154,7 +154,7 @@ def registro_refeicao_periodo():
             registros = (
                 session_db.query(RegistroRefeicao)
                 .filter(RegistroRefeicao.data.between(data_inicio, data_fim))
-                .order_by(RegistroRefeicao.data.asc(), RegistroRefeicao.refeicao_id.asc())
+                .order_by(RegistroRefeicao.refeicao_id)
                 .all()
             )
 
@@ -193,7 +193,7 @@ def registro_refeicao_periodo():
                     qntd_p_publico['outros'] += registro.qntd_outros
                     qntd_p_publico['total'] += registro.qntd_aluno_ensino_med + registro.qntd_aluno_ensino_sup + registro.qntd_servidores + registro.qntd_terceirizados + registro.qntd_outros
 
-            refeicoes = session_db.query(Refeicao).all()
+            refeicoes = session_db.query(Refeicao).order_by(Refeicao.id).all()
 
     except:
         flash(f'Erro ao recuperar os registros da refeição', 'danger')

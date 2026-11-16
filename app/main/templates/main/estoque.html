@@ -1,66 +1,233 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Estoque{% endblock %}
 
 {% block content %}
 
-<div class="container py-4">
-  <div class="alert alert-info text-center">
-    {% if dia %}
-        <form action="{{ url_for('estoque.movimentacoes_diarias') }}" method="post">
-          <input type="hidden" name="date" value="{{ dia.data }}">
-          Dia aberto: <button type="submit" style="text-decoration: none; padding-left: 0px;" class="btn btn-link"><strong>{{ dia.data | format_date }}</strong></button>
-        </form>
-    {% else %}
-        Nenhum dia aberto
-    {% endif %}
-  </div>
-  
-  <div class="d-grid gap-3">
-    <a href="{{ url_for('produtos.produtos_lista') }}" class="btn btn-outline-success btn-lg">Produtos</a>
-    <a href="{{ url_for('estoque.movimentacoes_diarias') }}" class="btn btn-outline-success btn-lg">Movimentações Diárias</a>
-    <a href="{{ url_for('relatorios.relatorios_lista') }}" class="btn btn-outline-success btn-lg">Relatórios</a>
-    <a href="{{ url_for('marcas.marcas_lista') }}" class="btn btn-outline-success btn-lg">Marcas</a>
-  </div>
-</div>
-<div class="container mt-4">
-  {% if produtos_zerados | length > 0 %}
-  <div class="alert alert-danger" role="alert">
-    <h4 class="alert-heading d-flex justify-content-between align-items-center">
-      ⚠️ Itens sem estoque!
-      <button class="btn btn-sm btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseZerados">
-        Mostrar / Ocultar
-      </button>
-    </h4>
-    <p>Os seguintes produtos estão zerados e precisam ser repostos:</p>
-    <div class="collapse" id="collapseZerados">
-      <ul>
-        {% for produto in produtos_zerados %}
-          <li>{{ produto.nome }}</li>
-        {% endfor %}
-      </ul>
-    </div>
-  </div>
-  {% endif %}
+<div class="container py-5">
 
-  {% if baixo_estoque | length > 0 %}
-  <div class="alert alert-warning" role="alert">
-    <h4 class="alert-heading d-flex justify-content-between align-items-center">
-      🔔 Estoque baixo
-      <button class="btn btn-sm btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBaixo">
-        Mostrar / Ocultar
-      </button>
-    </h4>
-    <p>Estes produtos estão quase acabando:</p>
-    <div class="collapse" id="collapseBaixo">
-      <ul>
-        {% for produto in baixo_estoque %}
-          <li>{{ produto.nome }} ({{ produto.quantidade }} {{ produto.unidade }})</li>
-        {% endfor %}
-      </ul>
+    <!-- Dia aberto -->
+    <div class="alert alert-info text-center mb-4">
+        {% if dia %}
+            <form action="{{ url_for('estoque.movimentacoes_diarias') }}" method="post">
+                <input type="hidden" name="date" value="{{ dia.data }}">
+                Dia aberto:
+                <button type="submit" class="btn btn-link p-0 text-decoration-none">
+                    <strong>{{ dia.data | format_date }}</strong>
+                </button>
+            </form>
+        {% else %}
+            <i class="bi bi-calendar-x me-1"></i>
+            Nenhum dia aberto
+        {% endif %}
     </div>
-  </div>
-  {% endif %}
+
+    <!-- Menu -->
+    <div class="row g-4">
+
+        <!-- Produtos -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('produtos.produtos_lista') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Produtos
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Cadastre, consulte e gerencie os produtos
+                            disponíveis no sistema.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Movimentações Diárias -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('estoque.movimentacoes_diarias') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-arrow-left-right"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Movimentações Diárias
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Registre entradas, saídas e acompanhe
+                            as movimentações diárias do estoque.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Marcas -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('marcas.marcas_lista') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-tags"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Marcas
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Cadastre e gerencie as marcas dos produtos
+                            utilizados no estoque.
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Relatório por periodo -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('relatorios.relatorios_periodo') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-file-earmark-bar-graph"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Relatórios por periodo
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulte relatórios de saidas e entradas do estoque por um periodo determinado
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Relatório por produto -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a href="{{ url_for('relatorios.relatorio_produto') }}" class="menu-card">
+                <div class="card menu-card-content h-100">
+                    <div class="card-body p-4">
+                        <div class="menu-icon">
+                            <i class="bi bi-file-earmark-bar-graph"></i>
+                        </div>
+
+                        <h5 class="card-title fw-bold mt-3">
+                            Relatórios por produto
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulte relatórios de consumo anual e média de consumo nas refeições por produto
+                        </p>
+
+                        <div class="menu-card-footer">
+                            Acessar <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Alertas de estoque -->
+    <div class="mt-5">
+
+        {% if produtos_zerados | length > 0 %}
+        <div class="alert alert-danger" role="alert">
+
+            <h5 class="alert-heading d-flex justify-content-between align-items-center">
+                <span>
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    Itens sem estoque!
+                </span>
+
+                <button class="btn btn-sm btn-light"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapseZerados">
+                    Mostrar / Ocultar
+                </button>
+            </h5>
+
+            <p>
+                Os seguintes produtos estão zerados e precisam ser repostos:
+            </p>
+
+            <div class="collapse" id="collapseZerados">
+                <ul class="mb-0">
+                    {% for produto in produtos_zerados %}
+                    <li>{{ produto.nome }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </div>
+        {% endif %}
+
+        {% if baixo_estoque | length > 0 %}
+        <div class="alert alert-warning" role="alert">
+
+            <h5 class="alert-heading d-flex justify-content-between align-items-center">
+                <span>
+                    <i class="bi bi-bell-fill me-2"></i>
+                    Estoque baixo
+                </span>
+
+                <button class="btn btn-sm btn-light"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapseBaixo">
+                    Mostrar / Ocultar
+                </button>
+            </h5>
+
+            <p>
+                Estes produtos estão quase acabando:
+            </p>
+
+            <div class="collapse" id="collapseBaixo">
+                <ul class="mb-0">
+                    {% for produto in baixo_estoque %}
+                    <li>
+                        {{ produto.nome }}
+                        ({{ produto.quantidade }} {{ produto.unidade }})
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </div>
+        {% endif %}
+
+    </div>
+
 </div>
 
 {% endblock %}

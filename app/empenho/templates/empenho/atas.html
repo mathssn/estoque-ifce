@@ -56,21 +56,30 @@
   </div>
 </div>
 
-
-<div>
-  <a href="{{ url_for('main.atas_menu') }}" class="btn btn-secondary m-3">
-    <i class="bi bi-arrow-left"></i>
-  </a>
-</div>
-
-
 <div class="container py-4">
+
   <div class="page-title mb-4">
-    <h2 class="fw-bold border-bottom pb-2">
-      Atas
-    </h2>
-    <p style="color: rgb(130, 130, 130);">Seção dedicada a listagem de atas cadastradas no sistema</p>
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+
+      <a href="{{ url_for('main.atas_menu') }}"
+         class="btn btn-outline-secondary btn-voltar"
+         title="Voltar">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+
+      <h2 class="fw-bold border-bottom pb-2 mb-0 flex-grow-1">
+        Atas
+      </h2>
+
+    </div>
+
+    <p style="color: rgb(130, 130, 130);">
+      Seção dedicada a listagem de atas cadastradas no sistem
+    </p>
+
   </div>
+
 </div>
 
 

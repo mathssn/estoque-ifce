@@ -5,7 +5,7 @@ from werkzeug.security import generate_password_hash
 
 
 from app.models import RoleUser, Role
-from app.usuarios.models import Usuario
+from app.usuarios.models import Usuario, LogLogin
 from app.utils import login_required
 from app.database.db import get_session
 from app.database.utils import check_login
@@ -37,17 +37,24 @@ def login():
     
     email = request.form.get('email')
     senha = request.form.get('password')
+    log_login = LogLogin()
 
     with get_session() as session_db:
         cod, user = check_login(email, senha, session_db)
-        if cod == 1:
-            flash('Usuário inexistente!', 'danger')
-            return redirect('/login')
-        elif cod == 2:
-            flash('Senha incorreta!', 'danger')
+        if cod == 1 or cod == 2:
+            if user != None:
+                log_login.usuario_id = user.id
+            log_login.email = email
+            log_login.status = 'FALHA'
+            session_db.add(log_login)
+            flash('Email ou senha incorretos!', 'danger')
             return redirect('/login')
         elif cod == 0:
+            log_login.usuario_id = user.id
+            log_login.email = user.email
             if user.status == 'inativo':
+                log_login.status = 'FALHA'
+                session_db.add(log_login)
                 flash('Não foi possivel completar seu login', 'danger')
                 return redirect('/login')
             session['user_id'] = user.id
@@ -62,7 +69,10 @@ def login():
                         roles.append(role.nome)
 
             session['roles'] = roles.copy()
+            log_login.status = 'SUCESSO'
             flash('Usuário logado com sucesso!', 'success')
+
+        session_db.add(log_login)
 
     return redirect(url_for('main.index'))
 

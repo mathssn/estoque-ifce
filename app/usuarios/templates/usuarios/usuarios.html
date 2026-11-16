@@ -45,7 +45,7 @@
                     <td>{{ usuario.data_nascimento | format_date }}</td>
                     <td>{{ usuario.status.value | capitalize }}</td>
                     <td style="display: flex; gap: 10px;">
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editUsuarioModal" onclick="fillEditForm('{{usuario.id}}', '{{usuario.nome}}', '{{usuario.email}}', '{{usuario.data_nascimento}}', '{{usuario.status.value}}', '{{roles_por_usuario.get(usuario.id, []) | tojson}}')">Editar</button>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editUsuarioModal" onclick="fillEditForm('{{usuario.id}}', '{{usuario.nome}}', '{{usuario.email}}', '{{usuario.data_nascimento}}', '{{usuario.status.value}}', '{{roles_por_usuario.get(usuario.id, []) | tojson}}')"><i class="bi bi-pencil-square"></i></button>
                         <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#confirmarSenhaModal{{ usuario.id }}">
                             Resetar senha
                         </button>

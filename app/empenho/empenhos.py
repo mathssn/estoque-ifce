@@ -27,7 +27,7 @@ def empenhos_lista():
 
     try:
         with get_session() as session_db:
-            query = session_db.query(Empenho).order_by(Empenho.ano, Empenho.numero).filter(Empenho.id!=1)
+            query = session_db.query(Empenho).order_by(Empenho.ano.desc(), Empenho.numero.desc()).filter(Empenho.id!=1)
 
             # filtro fornecedor
             if fornecedor_id and fornecedor_id != 1:
@@ -144,6 +144,7 @@ def cadastro_empenho(ata_id):
         numero = int(request.form.get('numero'))
         ano = str(request.form.get('ano'))
         fornecedor_id = int(request.form.get('fornecedor_id'))
+        numero_processo = request.form.get('processo')
         status = StatusEnum.ativo
         observacao = request.form.get('observacao', '').strip()
     except (TypeError, ValueError):
@@ -154,6 +155,7 @@ def cadastro_empenho(ata_id):
         numero=numero,
         ano=ano,
         fornecedor_id=fornecedor_id,
+        numero_processo=numero_processo,
         ata_id=ata_id,
         status=status,
         observacao=observacao
@@ -203,6 +205,7 @@ def editar_empenho(empenho_id):
             # Coleta os dados do formulário
             empenho.numero = int(request.form.get('edit_numero'))
             empenho.ano = str(request.form.get('edit_ano'))
+            empenho.numero_processo = str(request.form.get('edit_processo'))
             empenho.status = request.form.get('edit_status')
             empenho.observacao = request.form.get('edit_observacao', '').strip()
 
