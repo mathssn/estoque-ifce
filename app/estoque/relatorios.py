@@ -5,7 +5,7 @@ import base64
 import io
 from sqlalchemy import extract, func
 
-from app.utils import login_required
+from app.utils import login_required, role_required
 from app.models import *
 from app.estoque.models import *
 from app.database.db import get_session
@@ -36,6 +36,7 @@ def relatorios_lista():
 
 @relatorios_bp.route('/relatorio-periodo', methods=['POST', 'GET'])
 @login_required
+@role_required('estoque.visualizar', 'admin', 'superusuario')
 def relatorios_periodo():
 
     # Pega as datas dos parâmetros GET
@@ -103,6 +104,7 @@ def relatorios_periodo():
 
 @relatorios_bp.route('/relatorio-produto', methods=['POST', 'GET'])
 @login_required
+@role_required('estoque.visualizar', 'admin', 'superusuario')
 def relatorio_produto():
 
     produto_id = request.form.get('produto_select')

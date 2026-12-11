@@ -9,6 +9,7 @@ fornecedores_bp = Blueprint('fornecedores', __name__, template_folder='templates
 
 @fornecedores_bp.route('/fornecedores/')
 @login_required
+@role_required('fornecedores.visualizar', 'admin', 'superusuario')
 def fornecedores_lista():
     try:
         with get_session() as session_db:
@@ -22,7 +23,7 @@ def fornecedores_lista():
 
 @fornecedores_bp.route('/cadastro/fornecedor/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('fornecedores.gerenciar', 'admin', 'superusuario')
 def cadastro_fornecedor():
     nome = request.form.get('nome', '').strip()
     telefone = request.form.get('telefone', '').strip()
@@ -52,7 +53,7 @@ def cadastro_fornecedor():
 
 @fornecedores_bp.route('/editar/fornecedor/<int:fornecedor_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('fornecedores.gerenciar', 'admin', 'superusuario')
 def editar_fornecedor(fornecedor_id):
     try:
         with get_session() as session_db:

@@ -10,6 +10,7 @@ marcas_bp = Blueprint('marcas', __name__, template_folder='templates')
 
 @marcas_bp.route('/marcas/')
 @login_required
+@role_required('marcas.visualizar', 'admin', 'superusuario')
 def marcas_lista():
     page = request.args.get('page', default=1, type=int)
     p_page = 20
@@ -32,7 +33,7 @@ def marcas_lista():
 
 @marcas_bp.route('/cadastro/marca/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('marcas.gerenciar', 'admin', 'superusuario')
 def cadastro_marca():
     try:
         nome = request.form.get('nome', '').strip()
@@ -64,7 +65,7 @@ def cadastro_marca():
 
 @marcas_bp.route('/editar/marca/<int:marca_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('marcas.gerenciar', 'admin', 'superusuario')
 def editar_marca(marca_id):
     try:
         with get_session() as session_db:

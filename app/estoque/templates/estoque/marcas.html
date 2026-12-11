@@ -32,7 +32,7 @@
 </div>
 
 
-{% if ['admin', 'nutricionista'] | check_intersection(session.get('roles')) %}
+{% if ['marcas.gerenciar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
 <div style="display: flex; justify-content: center;">
   <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#cadastroMarcaModal" style="margin: 10px;">
     Cadastrar nova marca
@@ -59,11 +59,12 @@
           <td>{{ marca.nome }}</td>
           <td>{{ produtos[marca.produto_id].nome }}</td>
           <td style="display: flex; gap: 10px;">
-          {% if ['admin', 'nutricionista'] | check_intersection(session.get('roles')) %}
+          {% if ['marcas.gerenciar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editMarcaModal"
             data-id="{{ marca.id }}"
             data-nome="{{ marca.nome }}"
-            data-produto="{{ marca.produto_id}}">
+            data-produto="{{ marca.produto_id}}"
+            title="Editar">
             <i class="bi bi-pencil-square"></i>
           </button>
           {% else %}

@@ -11,7 +11,7 @@ saidas_bp = Blueprint('saidas', __name__, template_folder='templates')
 
 @saidas_bp.route('/cadastro/saida/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('estoque.gerenciar', 'admin', 'superusuario')
 def cadastro_saida():
     try:
         produto_id = int(request.form.get('produto_id'))
@@ -76,7 +76,7 @@ def cadastro_saida():
 
 @saidas_bp.route('/editar/saida/<int:saida_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('estoque.gerenciar', 'admin', 'superusuario')
 def editar_saida(saida_id):
     try:
         with get_session() as session_db:
@@ -119,7 +119,7 @@ def editar_saida(saida_id):
 
 @saidas_bp.route('/excluir/saida/<int:saida_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('estoque.gerenciar', 'admin', 'superusuario')
 def excluir_saida(saida_id):
     try:
         with get_session() as session_db:

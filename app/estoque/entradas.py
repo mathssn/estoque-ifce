@@ -13,7 +13,7 @@ entradas_bp = Blueprint('entradas', __name__, template_folder='templates')
 
 @entradas_bp.route('/cadastro/entrada/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('estoque.gerenciar', 'admin', 'superusuario')
 def cadastro_entrada():
     try:
         produto_id = int(request.form.get('produto_id'))
@@ -70,7 +70,7 @@ def cadastro_entrada():
 
 @entradas_bp.route('/editar/entrada/<int:entrada_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('estoque.gerenciar', 'admin', 'superusuario')
 def editar_entrada(entrada_id):
     try:
         with get_session() as session_db:
@@ -115,7 +115,7 @@ def editar_entrada(entrada_id):
 
 @entradas_bp.route('/excluir/entrada/<int:entrada_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('estoque.gerenciar', 'admin', 'superusuario')
 def excluir_entrada(entrada_id):
     try:
         with get_session() as session_db:

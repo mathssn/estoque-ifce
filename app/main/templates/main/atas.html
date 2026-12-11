@@ -10,6 +10,7 @@
     <div class="row g-4">
 
         <!-- Atas -->
+        {% if ['atas.visualizar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('atas.listar_atas') }}" class="menu-card">
                 <div class="card menu-card-content h-100">
@@ -34,8 +35,10 @@
                 </div>
             </a>
         </div>
+        {% endif %}
 
         <!-- Notas fiscais -->
+         {% if ['nf.visualizar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('notas_fiscais.notas_lista') }}" class="menu-card">
                 <div class="card menu-card-content h-100">
@@ -60,8 +63,10 @@
                 </div>
             </a>
         </div>
+        {% endif %}
 
         <!-- Fornecedores -->
+        {% if ['fornecedores.visualizar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('fornecedores.fornecedores_lista') }}" class="menu-card">
                 <div class="card menu-card-content h-100">
@@ -86,8 +91,10 @@
                 </div>
             </a>
         </div>
+        {% endif %}
 
         <!-- Empenhos -->
+        {% if ['empenhos.visualizar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('empenhos.empenhos_lista') }}" class="menu-card">
                 <div class="card menu-card-content h-100">
@@ -112,8 +119,10 @@
                 </div>
             </a>
         </div>
+        {% endif %}
 
         <!-- Extrato de Empenhos -->
+        {% if ['empenhos.visualizar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('empenhos.extrato_empenhos') }}" class="menu-card">
                 <div class="card menu-card-content h-100">
@@ -138,6 +147,7 @@
                 </div>
             </a>
         </div>
+        {% endif %}
 
     </div>
 

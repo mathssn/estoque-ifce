@@ -12,6 +12,7 @@ from . import registro_refeicao_bp
 
 @registro_refeicao_bp.route('/registro-refeicao', methods=['POST', 'GET'])
 @login_required
+@role_required('refeicoes.visualizar', 'admin', 'superusuario')
 def registro_refeicao():
 
     data = request.values.get('data')
@@ -30,7 +31,7 @@ def registro_refeicao():
     try:
         with get_session() as session_db:
             registros = session_db.query(RegistroRefeicao).filter_by(data=data).order_by(RegistroRefeicao.refeicao_id.asc()).all()
-
+            ids = []
             # Calcula o total da refeição
             for registro in registros:
                 registro.total = registro.qntd_aluno_ensino_med + registro.qntd_aluno_ensino_sup + registro.qntd_servidores + registro.qntd_terceirizados + registro.qntd_outros
@@ -58,7 +59,7 @@ def registro_refeicao():
 
 @registro_refeicao_bp.route('/cadastro/registro-refeicao/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'assistencia')
+@role_required('refeicoes.gerenciar', 'admin', 'superusuario')
 def cadastro_registro_refeicao():
     try:
         refeicao_id = int(request.form.get('refeicao_id', 0))
@@ -98,7 +99,7 @@ def cadastro_registro_refeicao():
 
 @registro_refeicao_bp.route('/editar/registro-refeicao/<int:registro_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'assistencia')
+@role_required('refeicoes.gerenciar', 'admin', 'superusuario')
 def editar_registro_refeicao(registro_id):
     try:
         with get_session() as session_db:
@@ -137,6 +138,7 @@ def editar_registro_refeicao(registro_id):
 
 @registro_refeicao_bp.route('/registro-refeicao-periodo', methods=['GET', 'POST'])
 @login_required
+@role_required('refeicoes.visualizar', 'admin', 'superusuario')
 def registro_refeicao_periodo():
     data_inicio = request.form.get('data_inicio')
     data_fim = request.form.get('data_fim')

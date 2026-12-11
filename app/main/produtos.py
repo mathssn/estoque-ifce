@@ -12,6 +12,7 @@ produtos_bp = Blueprint('produtos', __name__, template_folder='templates')
 
 @produtos_bp.route('/produtos/')
 @login_required
+@role_required('produtos.visualizar', 'admin', 'superusuario')
 def produtos_lista():
     try:
         with get_session() as session_db:
@@ -28,7 +29,7 @@ def produtos_lista():
 
 @produtos_bp.route('/cadastro/produtos/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('produtos.gerenciar', 'admin', 'superusuario')
 def cadastro_produtos():
     try:
         nome = request.form.get('nome').strip()
@@ -78,7 +79,7 @@ def cadastro_produtos():
 
 @produtos_bp.route('/editar/produto/<int:produto_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('produtos.gerenciar', 'admin', 'superusuario')
 def editar_produto(produto_id):
     try:
         with get_session() as session_db:
@@ -108,7 +109,7 @@ def editar_produto(produto_id):
 
 @produtos_bp.route('/excluir/produto/<int:produto_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('produtos.gerenciar', 'admin', 'superusuario')
 def excluir_produto(produto_id):
     try:
         with get_session() as session_db:

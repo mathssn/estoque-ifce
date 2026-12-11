@@ -79,7 +79,7 @@
         </div>
 
         <div class="mb-3">
-          <button class="btn btn-primary h-100" type="submit"><i class="bi bi-search"></i></button>
+          <button class="btn btn-primary h-100" title="Pesquisar" type="submit"><i class="bi bi-search"></i></button>
         </div>
 
     </form>
@@ -122,13 +122,13 @@
             {{ nf.status.value | capitalize }}
           </span></td>
           <td style="display: flex; gap: 10px;">
-            {% if empenhos.get(nf.empenho_id).status.value == 'ativo' and atas.get(empenhos.get(nf.empenho_id).ata_id).status.value == 'ativo' and ['admin', 'nutricionista', 'financeiro'] | check_intersection(session.get('roles', [])) %}
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editNotaModal"
+            {% if empenhos.get(nf.empenho_id).status.value == 'ativo' and atas.get(empenhos.get(nf.empenho_id).ata_id).status.value == 'ativo' and ['nf.gerenciar', 'admin', 'superusuario'] | check_intersection(session.get('roles', [])) %}
+            <button type="button" title="Editar" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editNotaModal"
               onclick="fillEditForm('{{ nf.id }}', '{{ nf.numero }}', '{{ nf.data_emissao }}', '{{ nf.empenho_id }}', '{{ nf.fornecedor_id }}', '{{ nf.serie }}', '{{ nf.status.value }}', '{{ nf.observacao }}')">
               <i class="bi bi-pencil-square"></i>
             </button>
             {% else %}
-            <button type="button" class="btn btn-secondary" onclick="alert('Você não tem permissão para editar este item.')"><i class="bi bi-pencil-square"></i></button>
+            <button type="button" title="Editar" class="btn btn-secondary" onclick="alert('Você não tem permissão para editar este item.')"><i class="bi bi-pencil-square"></i></button>
             {% endif %}
           </td>
 

@@ -44,7 +44,7 @@
 </div>
 
 
-{% if ['admin', 'nutricionista', 'assistencia'] | check_intersection(session.get('roles', [])) %}
+{% if ['refeicoes.gerenciar', 'admin', 'superusuario'] | check_intersection(session.get('roles', [])) %}
 <div style="display: flex; justify-content: center; margin-bottom: 15px;">
     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#cadastroRegistroModal">
         Cadastrar novo registro
@@ -85,10 +85,10 @@
                             <td>{{ registro.qntd_outros }}</td>
                             <td>{{ registro.total }}</td>
                             <td>
-                                {% if ['admin', 'nutricionista', 'assistencia'] | check_intersection(session.get('roles', [])) %}
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editRegistroModal" onclick="fillEditForm('{{registro.id}}', '{{registro.refeicao_id}}', '{{registro.data}}', '{{registro.qntd_aluno_ensino_med}}', '{{registro.qntd_aluno_ensino_sup}}', '{{registro.qntd_servidores}}', '{{registro.qntd_terceirizados}}', '{{registro.qntd_outros}}')"><i class="bi bi-pencil-square"></i></button>
+                                {% if ['refeicoes.gerenciar', 'admin', 'superusuario'] | check_intersection(session.get('roles', [])) %}
+                                    <button type="button" title="Editar" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editRegistroModal" onclick="fillEditForm('{{registro.id}}', '{{registro.refeicao_id}}', '{{registro.data}}', '{{registro.qntd_aluno_ensino_med}}', '{{registro.qntd_aluno_ensino_sup}}', '{{registro.qntd_servidores}}', '{{registro.qntd_terceirizados}}', '{{registro.qntd_outros}}')"><i class="bi bi-pencil-square"></i></button>
                                 {% else %}
-                                    <button class="btn btn-secondary" onclick="alert('Você não tem permissão para editar este item.')"><i class="bi bi-pencil-square"></i></button>
+                                    <button class="btn btn-secondary" title="Editar" onclick="alert('Você não tem permissão para editar este item.')"><i class="bi bi-pencil-square"></i></button>
                                 {% endif %}
                             </td>
                         {% endif %}
@@ -128,7 +128,7 @@
                 <label for="refeicao_id" class="form-label">Refeição</label>
                 <select id="refeicao_id" name="refeicao_id" class="form-select" required>
                 {% for refeicao in refeicoes %}
-                    {% if refeicao.nome != 'Outros' %}
+                    {% if refeicao.nome != 'Outros' and refeicao not in refeicoes_cadastradas %}
                         <option value="{{ refeicao.id }}">{{ refeicao.nome }}</option>
                     {% endif %}
                 {% endfor %}
@@ -180,7 +180,7 @@
     <div class="modal-content">
     <form id="editRegistroForm" method="POST">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="editRegistroModalLabel">Cadastrar registro</h1>
+        <h1 class="modal-title fs-5" id="editRegistroModalLabel">Editar registro</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">

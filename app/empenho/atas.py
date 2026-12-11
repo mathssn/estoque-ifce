@@ -15,7 +15,7 @@ atas_bp = Blueprint('atas', __name__, template_folder='templates')
 
 @atas_bp.route('/atas')
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro', 'diretoria')
+@role_required('atas.visualizar', 'admin', 'superusuario')
 def listar_atas():
 
     try:
@@ -54,7 +54,7 @@ def listar_atas():
 
 @atas_bp.route('/cadastro/ata', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('atas.gerenciar', 'admin', 'superusuario')
 def cadastro_ata():
     try:
         numero = int(request.form.get('numero', 0))
@@ -95,7 +95,7 @@ def cadastro_ata():
 
 @atas_bp.route('/editar/ata/<int:ata_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('atas.gerenciar', 'admin', 'superusuario')
 def editar_ata(ata_id):    
     try:
         with get_session() as session_db:
@@ -141,7 +141,7 @@ def editar_ata(ata_id):
 
 @atas_bp.route('/atas/<int:ata_id>')
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro', 'diretoria')
+@role_required('atas.visualizar', 'admin', 'superusuario')
 def ata_info(ata_id):
     try:
         with get_session() as session_db:
@@ -205,7 +205,7 @@ def ata_info(ata_id):
 
 @atas_bp.route('/cadastro/item-ata/<int:ata_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('atas.gerenciar', 'admin', 'superusuario')
 def cadastro_item_ata(ata_id):
     try:
         produto_id = int(request.form.get('produto_id'))
@@ -261,7 +261,7 @@ def cadastro_item_ata(ata_id):
 
 @atas_bp.route('/editar/item-ata/<int:item_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('atas.gerenciar', 'admin', 'superusuario')
 def editar_item_ata(item_id):
     ata_id = None
     try:
@@ -304,7 +304,7 @@ def editar_item_ata(item_id):
 
 @atas_bp.route('/excluir/item-ata/<int:item_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('atas.gerenciar', 'admin', 'superusuario')
 def excluir_item_ata(item_id):
     try:
         with get_session() as session_db:

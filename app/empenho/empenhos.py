@@ -15,7 +15,7 @@ empenhos_bp = Blueprint('empenhos', __name__, template_folder='templates')
 
 @empenhos_bp.route('/empenhos/')
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro', 'diretoria')
+@role_required('empenhos.visualizar', 'admin', 'superusuario')
 def empenhos_lista():
     page = session.pop('page', 1)
     p_page = 20
@@ -99,7 +99,7 @@ def form_empenhos_lista():
 
 @empenhos_bp.route('/extrato-empenhos')
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro', 'diretoria')
+@role_required('empenhos.visualizar', 'atas.visualizar', 'admin', 'superusuario')
 def extrato_empenhos():
     variables = {
         'total_empenhado': 0,
@@ -138,7 +138,7 @@ def extrato_empenhos():
 
 @empenhos_bp.route('/cadastro/empenho/<int:ata_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('empenhos.gerenciar', 'admin', 'superusuario')
 def cadastro_empenho(ata_id):
     try:
         numero = int(request.form.get('numero'))
@@ -192,7 +192,7 @@ def cadastro_empenho(ata_id):
 
 @empenhos_bp.route('/editar/empenho/<int:empenho_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('empenhos.gerenciar', 'admin', 'superusuario')
 def editar_empenho(empenho_id):
     origem = request.args.get('origem', 'ata')
     try:
@@ -230,7 +230,7 @@ def editar_empenho(empenho_id):
 
 @empenhos_bp.route('/empenho/<int:empenho_id>')
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro', 'diretoria')
+@role_required('empenhos.visualizar', 'admin', 'superusuario')
 def empenho_info(empenho_id):
     origem = request.args.get('origem', 'ata')
     with get_session() as session_db:
@@ -256,6 +256,8 @@ def empenho_info(empenho_id):
                 raise Exception()
             it.recebido = 0
             it.saldo = 0
+
+        itens.sort(key=lambda item: item.codigo)
 
         produtos = {p.id: p for p in session_db.query(Produto).all()}
         fornecedor = session_db.query(Fornecedor).filter_by(id=empenho.fornecedor_id).first()
@@ -295,7 +297,7 @@ def empenho_info(empenho_id):
 
 @empenhos_bp.route('/editar/item-empenho/<int:item_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('empenhos.gerenciar', 'admin', 'superusuario')
 def editar_item_empenho(item_id):
     try:
         with get_session() as session_db:
@@ -339,7 +341,7 @@ def editar_item_empenho(item_id):
 
 @empenhos_bp.route('/editar/itens-empenho/<int:empenho_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('empenhos.gerenciar', 'admin', 'superusuario')
 def editar_itens_empenho(empenho_id):
     origem = request.values.get('origem')
     try:

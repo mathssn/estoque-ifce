@@ -10,6 +10,7 @@
     <div class="row g-4">
 
         <!-- Estoque -->
+        {% if ['estoque.visualizar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('main.estoque_menu') }}" class="menu-card">
                 <div class="card menu-card-content h-100">
@@ -34,9 +35,10 @@
                 </div>
             </a>
         </div>
+        {% endif %}
 
         <!-- Financeiro -->
-        {% if ['admin', 'nutricionista', 'financeiro', 'diretoria'] | check_intersection(session.get('roles')) %}
+        {% if ['atas.visualizar', 'empenhos.visualizar', 'nf.visualizar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('main.atas_menu') }}" class="menu-card">
                 <div class="card menu-card-content h-100">
@@ -64,6 +66,7 @@
         {% endif %}
 
         <!-- Registro de refeições -->
+        {% if ['refeicoes.visualizar', 'admin', 'superusuario'] | check_intersection(session.get('roles')) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('main.registro_refeicao_menu') }}" class="menu-card">
                 <div class="card menu-card-content h-100">
@@ -88,9 +91,10 @@
                 </div>
             </a>
         </div>
+        {% endif %}
 
         <!-- Usuários -->
-        {% if 'admin' in session.get('roles', []) %}
+        {% if 'superusuario' in session.get('roles', []) %}
         <div class="col-12 col-sm-6 col-lg-4">
             <a href="{{ url_for('usuarios.usuarios_lista') }}" class="menu-card">
                 <div class="card menu-card-content h-100">

@@ -16,6 +16,7 @@ estoque_bp = Blueprint('estoque', __name__, template_folder='templates')
 
 @estoque_bp.route('/movimentacoes-diarias', methods=['POST', 'GET'])
 @login_required
+@role_required('estoque.visualizar', 'admin', 'superusuario')
 def movimentacoes_diarias():
     tipo_movimentacao = request.values.get('tipo_movimentacao')
     if not tipo_movimentacao:
@@ -81,7 +82,7 @@ def movimentacoes_diarias():
 
 @estoque_bp.route('/fechar/dia/<data>')
 @login_required
-@role_required('admin', 'nutricionista')
+@role_required('estoque.gerenciar', 'admin', 'superusuario')
 def fechar_dia(data: str):
     cod = verificar_dias_abertos()
     if cod == 1:
@@ -134,6 +135,7 @@ def get_additional_info(session_db: S):
 
 @estoque_bp.route('/movimentacao/<int:produto_id>/')
 @login_required
+@role_required('estoque.visualizar', 'admin', 'superusuario')
 def movimentacao_por_produto(produto_id):
     page = request.args.get('page', default=1, type=int)
     p_page = 20

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Estoque{% endblock %}
+{% block title %}Estoque - {{ dia.data | format_date }}{% endblock %}
 
 {% block content %}
 
@@ -72,20 +72,20 @@
 <ul class="nav nav-tabs justify-content-center" id="myTab" role="tablist">
   <li class="nav-item" role="presentation">
     {% if tipo_movimentacao == 'saida' %}
-      <button class="nav-link active" id="saidas-tab" data-bs-toggle="tab" data-bs-target="#saidas-tab-pane" type="button" role="tab" aria-controls="saidas-tab-pane" aria-selected="true">Saidas</button>
+      <button class="nav-link active" title="Saidas do estoque no dia atual" id="saidas-tab" data-bs-toggle="tab" data-bs-target="#saidas-tab-pane" type="button" role="tab" aria-controls="saidas-tab-pane" aria-selected="true">Saidas</button>
     {% else %}
-      <button class="nav-link" id="saidas-tab" data-bs-toggle="tab" data-bs-target="#saidas-tab-pane" type="button" role="tab" aria-controls="saidas-tab-pane" aria-selected="false">Saidas</button>
+      <button class="nav-link" title="Saidas do estoque no dia atual" id="saidas-tab" data-bs-toggle="tab" data-bs-target="#saidas-tab-pane" type="button" role="tab" aria-controls="saidas-tab-pane" aria-selected="false">Saidas</button>
     {% endif %}     
   </li>
   <li class="nav-item" role="presentation">
     {% if tipo_movimentacao == 'entrada' %}
-      <button class="nav-link active" id="entradas-tab" data-bs-toggle="tab" data-bs-target="#entradas-tab-pane" type="button" role="tab" aria-controls="entradas-tab-pane" aria-selected="true">Entradas</button>
+      <button class="nav-link active" title="Entradas do estoque no dia atual" id="entradas-tab" data-bs-toggle="tab" data-bs-target="#entradas-tab-pane" type="button" role="tab" aria-controls="entradas-tab-pane" aria-selected="true">Entradas</button>
     {% else %}
-      <button class="nav-link" id="entradas-tab" data-bs-toggle="tab" data-bs-target="#entradas-tab-pane" type="button" role="tab" aria-controls="entradas-tab-pane" aria-selected="false">Entradas</button>
+      <button class="nav-link" title="Entradas do estoque no dia atual" id="entradas-tab" data-bs-toggle="tab" data-bs-target="#entradas-tab-pane" type="button" role="tab" aria-controls="entradas-tab-pane" aria-selected="false">Entradas</button>
     {% endif %}
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="saldo-tab" data-bs-toggle="tab" data-bs-target="#saldo-tab-pane" type="button" role="tab" aria-controls="saldo-tab-pane" aria-selected="false">Saldo diário</button>
+    <button class="nav-link" id="saldo-tab" title="Resumo do dia atual" data-bs-toggle="tab" data-bs-target="#saldo-tab-pane" type="button" role="tab" aria-controls="saldo-tab-pane" aria-selected="false">Saldo diário</button>
   </li>
 </ul>
 

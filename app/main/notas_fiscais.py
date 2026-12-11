@@ -16,6 +16,7 @@ notas_fiscais_bp = Blueprint('notas_fiscais', __name__, template_folder='templat
 
 @notas_fiscais_bp.route('/notas/')
 @login_required
+@role_required('nf.visualizar', 'admin', 'superusuario')
 def notas_lista():
     page = request.args.get('page', default=1, type=int)
     p_page = 20
@@ -68,6 +69,7 @@ def notas_lista():
 
 @notas_fiscais_bp.route('/form/notas-lista', methods=['POST'])
 @login_required
+@role_required('nf.visualizar', 'admin', 'superusuario')
 def form_notas_lista():
     numero = request.form.get('numero_search', '')
     fornecedor_id = request.form.get('fornecedor_select')
@@ -103,7 +105,7 @@ def form_notas_lista():
 
 @notas_fiscais_bp.route('/cadastro/nota/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('nf.gerenciar', 'admin', 'superusuario')
 def cadastro_nota():
     try:
         numero = int(request.form.get('numero', 0))
@@ -162,7 +164,7 @@ def cadastro_nota():
 
 @notas_fiscais_bp.route('/editar/nota/<int:nota_id>/', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('nf.gerenciar', 'admin', 'superusuario')
 def editar_nota(nota_id):
     origem = request.values.get('origem')
     empenho_id = None
@@ -210,6 +212,7 @@ def editar_nota(nota_id):
 
 @notas_fiscais_bp.route('/notas/<int:nota_id>')
 @login_required
+@role_required('nf.visualizar', 'admin', 'superusuario')
 def nota_info(nota_id):
     origem = request.args.get('origem')
 
@@ -247,6 +250,8 @@ def nota_info(nota_id):
                     if item_emp.quantidade_empenhada > 0:
                         item.disponivel = True
 
+            itens.sort(key=lambda item: item.codigo)
+
             fornecedor = session_db.query(Fornecedor).filter_by(id=nota_fiscal.fornecedor_id).first()
             produtos = {p.id: p for p in session_db.query(Produto).all()}
 
@@ -276,7 +281,7 @@ def nota_info(nota_id):
 
 @notas_fiscais_bp.route('/editar/item-nf/<int:item_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('nf.gerenciar', 'admin', 'superusuario')
 def editar_item_nf(item_id):
     try:
         with get_session() as session_db:
@@ -313,7 +318,7 @@ def editar_item_nf(item_id):
 
 @notas_fiscais_bp.route('/editar/itens-nf/<int:nf_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('nf.gerenciar', 'admin', 'superusuario')
 def editar_itens_nf(nf_id):
     origem = request.values.get('origem')
     try:
@@ -344,7 +349,7 @@ def editar_itens_nf(nf_id):
 
 @notas_fiscais_bp.route('/upload/nf-file/<int:nf_id>', methods=['POST'])
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro')
+@role_required('nf.gerenciar', 'admin', 'superusuario')
 def upload_nf_file(nf_id):
     file = request.files.get('nf_file')
 
@@ -388,7 +393,7 @@ def upload_nf_file(nf_id):
 
 @notas_fiscais_bp.route('/download/nf-file/<int:nf_id>')
 @login_required
-@role_required('admin', 'nutricionista', 'financeiro', 'assistencia', 'diretoria')
+@role_required('nf.visualizar', 'admin', 'superusuario')
 def download_nf_file(nf_id):    
     try:
         with get_session() as session_db:

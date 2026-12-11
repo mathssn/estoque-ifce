@@ -13,7 +13,7 @@ from . import usuarios_bp
 
 @usuarios_bp.route('/usuarios')
 @login_required
-@role_required('admin')
+@role_required('admin', 'superusuario')
 def usuarios_lista():
     try:
         with get_session() as session_db:
@@ -34,7 +34,7 @@ def usuarios_lista():
 
 @usuarios_bp.route('/cadastro/usuarios', methods=['POST'])
 @login_required
-@role_required('admin')
+@role_required('superusuario')
 def cadastro_usuarios():
     try:
         nome = request.form.get('nome', '').strip()
@@ -81,7 +81,7 @@ def cadastro_usuarios():
 
 @usuarios_bp.route('/editar/usuario/<int:user_id>', methods=['POST'])
 @login_required
-@role_required('admin')
+@role_required('admin', 'superusuario')
 def editar_usuario(user_id):
     try:
         with get_session() as session_db:
@@ -176,7 +176,7 @@ def alterar_senha(user_id):
 
 @usuarios_bp.route('/usuarios/resetar-senha/<int:user_id>', methods=['POST'])
 @login_required
-@role_required('admin')
+@role_required('superusuario')
 def resetar_senha(user_id):
     senha_admin = request.form.get('senha_confirmacao')
 
